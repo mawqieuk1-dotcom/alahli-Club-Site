@@ -163,6 +163,14 @@ html,body{font:500 13px/1.4 var(--ios);letter-spacing:-.01em;text-transform:none
 .cr{font:500 11px var(--ios)!important;opacity:.5}
 @media(max-width:640px){#top{left:8px;right:8px}.b{padding:8px 13px;font-size:12px}#title{top:86px}.sc2 #title{top:70px}#card{bottom:98px;padding:16px;border-radius:24px}#champ{bottom:92px;font-size:10px;padding:7px 12px}#hint{bottom:54px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* menu panel with backdrop */
+#top{z-index:40}
+#menu{z-index:30;background:rgba(8,8,8,.94);border:1px solid var(--y);border-radius:14px;padding:10px;gap:6px;width:min(290px,calc(100vw - 24px));box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#menu[style*="flex"]::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:-1}
+#menu>.b{width:100%;text-align:start;border-radius:10px;padding:10px 12px}
+#menu #about{width:100%;box-sizing:border-box;margin-top:4px;border-radius:10px;background:rgba(255,255,255,.04)}
+@media(max-width:640px){#menu{top:52px;inset-inline-end:12px;max-height:calc(100dvh - 130px)}}
 </style></head>
 <body class="sc1">
 <div id="ld"><div class="disp" id="lp" style="font-size:72px;color:var(--y)">0%</div><div id="lb"><i></i></div><div class="mut" data-i="loadT"></div><div class="cr">Design by MarwanDev · 0507652943</div></div>
@@ -457,6 +465,7 @@ $('#bCam').onclick=()=>{mode={front:'wide',wide:'angle',angle:'front'}[mode];sfx
 $('#bSnd').onclick=()=>{if(!AC)aInit();snd=!snd;AC.resume();MG.gain.setTargetAtTime(snd?1:0,AC.currentTime,.15);sfx('click');refreshUI()};
 $('#bLang').onclick=()=>{lang=lang=='en'?'ar':'en';try{localStorage.setItem('ahlL',lang)}catch(e){}refreshUI()};
 $('#bMenu').onclick=()=>{const m=$('#menu');m.style.display=m.style.display=='flex'?'none':'flex'};
+$('#menu').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.style.display='none'});
 $('#mR').onclick=()=>{$('#menu').style.display='none';leaveLock()};
 $('#mB').onclick=()=>{beams=!beams;shafts.forEach(s=>s.visible=beams);refreshUI()};
 $('#mT').onclick=()=>{$('#menu').style.display='none';tour(0)};
